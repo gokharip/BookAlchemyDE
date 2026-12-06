@@ -4,13 +4,155 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        nav a {
+            margin-right: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f4f4f4;
+        }
+
+        .flash {
+            padding: 0.6rem 1rem;
+            background: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            border-radius: 4px;
+        }
+    </style>
   </head>
   <body>
+    <h1>Book Alchemy</h1>
 
-    {% for book in books %}
-    <div> <h3>{{ book.title }}</h3>
-    </div>
+    <nav>
+      <a href="{{ url_for('add_book') }}">Add Book</a>
+      <a href="{{ url_for('add_author') }}">Add Author</a>
+    </nav>
+    {% for message in get_flashed_messages() %}
+      <p class="flash">{{ message }}</p>
     {% endfor %}
+
+    <h2>Books</h2>
+    <form method="GET" action="{{ url_for('index') }}">
+      <input type="hidden" name="authors_keyword" value="{{ authors_keyword }}">
+      <input type="hidden" name="authors_sort" value="{{ authors_sort }}">
+
+      <select name="books_sort">
+        <option value="title_asc" {% if books_sort == 'title_asc' %}selected{% endif %}>Title A-Z</option>
+        <option value="title_desc" {% if books_sort == 'title_desc' %}selected{% endif %}>Title Z-A</option>
+        <option value="author_asc" {% if books_sort == 'author_asc' %}selected{% endif %}>Author A-Z</option>
+        <option value="author_desc" {% if books_sort == 'author_desc' %}selected{% endif %}>Author Z-A</option>
+        <option value="year_asc" {% if books_sort == 'year_asc' %}selected{% endif %}>Year ↑</option>
+        <option value="year_desc" {% if books_sort == 'year_desc' %}selected{% endif %}>Year ↓</option>
+      </select>
+      <button type="submit">Sort</button>
+      <input type="search" name="books_keyword" value="{{ books_keyword }}" placeholder="Search">
+      <button type="submit">Search</button>
+    </form>
+    {% if books %}
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Year</th>
+            <th>Author</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in books %}
+            <tr>
+              <td>
+                {#                <img#}
+                {#                      src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"#}
+                {#                      alt="Buchcover"#}
+                {#                      style="height: 150px">#}
+              </td>
+              <td>{{ book.title }}</td>
+              <td>{{ book.isbn }}</td>
+              <td>{{ book.publication_year or '–' }}</td>
+              <td>{{ book.author.name }}</td>
+              <td>
+                <form method="POST"
+                      action="{{ url_for('delete_book', book_id=book.id) }}"
+                      onsubmit="return confirm('Really delete „{{ book.title }}“?')">
+                  <button type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      {% if books_keyword %}
+        <p>No books match "{{ books_keyword }}".</p>
+      {% else %}
+        <p>No books yet.</p>
+      {% endif %}
+    {% endif %}
+    <h2>Authors</h2>
+    <form method="GET" action="{{ url_for('index') }}">
+      <input type="hidden" name="books_sort" value="{{ books_sort }}">
+      <input type="hidden" name="books_keyword" value="{{ books_keyword }}">
+      <select name="authors_sort">
+        <option value="name_asc" {% if authors_sort == 'name_asc' %}selected{% endif %}>Name A-Z</option>
+        <option value="name_desc" {% if authors_sort == 'name_desc' %}selected{% endif %}>Name Z-A</option>
+        <option value="birthdate_asc" {% if authors_sort == 'birthdate_asc' %}selected{% endif %}>Birth date ↑
+        </option>
+        <option value="birthdate_desc" {% if authors_sort == 'birthdate_desc' %}selected{% endif %}>Birth date ↓
+        </option>
+      </select>
+      <button type="submit">Sortieren</button>
+      <input type="search" name="authors_keyword" value="{{ authors_keyword }}" placeholder="Search">
+      <button type="submit">Search</button>
+    </form>
+    {% if authors %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Birth date</th>
+            <th>Date of death</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for author in authors %}
+            <tr>
+              <td>{{ author.name }}</td>
+              <td>{{ author.birth_date.strftime('%d.%m.%Y') }}</td>
+              <td>{{ author.date_of_death.strftime('%d.%m.%Y') if author.date_of_death else '–' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      {% if authors_keyword %}
+        <p>No books match "{{ authors_keyword }}".</p>
+      {% else %}
+        <p>No authors yet.</p>
+      {% endif %}
+    {% endif %}
 
   </body>
 </html>
