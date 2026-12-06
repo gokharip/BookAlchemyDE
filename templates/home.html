@@ -84,10 +84,10 @@
           {% for book in books %}
             <tr>
               <td>
-                {#                <img#}
-                {#                      src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"#}
-                {#                      alt="Buchcover"#}
-                {#                      style="height: 150px">#}
+                <img
+                        src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg"
+                        alt="Buchcover"
+                        style="height: 150px">
               </td>
               <td>{{ book.title }}</td>
               <td>{{ book.isbn }}</td>
@@ -123,7 +123,7 @@
         <option value="birthdate_desc" {% if authors_sort == 'birthdate_desc' %}selected{% endif %}>Birth date ↓
         </option>
       </select>
-      <button type="submit">Sortieren</button>
+      <button type="submit">Sort</button>
       <input type="search" name="authors_keyword" value="{{ authors_keyword }}" placeholder="Search">
       <button type="submit">Search</button>
     </form>
