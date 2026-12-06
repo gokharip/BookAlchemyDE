@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Book Alchemy – stylesheet
+   Calm, library-inspired look: warm paper background, serif headings,
+   white cards, one muted accent colour.
+   ========================================================================== */
+
+:root {
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --border: #e6e0d6;
+  --accent: #2f5d50;
+  --accent-hover: #244a40;
+  --accent-soft: #e7efec;
+  --danger: #a33a3a;
+  --danger-soft: #f8eaea;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.05);
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.container--narrow {
+  max-width: 560px;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* --- Header -------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* --- Cards / sections ---------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+button,
+input[type="submit"],
+.button {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.button:hover {
+  background: #f3f0ea;
+  text-decoration: none;
+}
+
+.button--primary,
+input[type="submit"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.button--primary:hover,
+input[type="submit"]:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+.button--danger {
+  color: var(--danger);
+  border-color: transparent;
+  background: transparent;
+  padding: 0.4rem 0.7rem;
+}
+
+.button--danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger-soft);
+}
+
+/* --- Inputs -------------------------------------------------------------- */
+
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="date"],
+select {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+/* --- Toolbar (sort + search above each table) ---------------------------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.toolbar input[type="search"] {
+  flex: 1 1 200px;
+}
+
+/* --- Tables -------------------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom-width: 2px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #faf8f4;
+}
+
+td.title {
+  font-weight: 500;
+}
+
+td.muted {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+td.actions {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+td.actions form {
+  margin: 0;
+}
+
+/* Book cover thumbnail; the background shows while the image loads
+   or if no cover is available */
+.cover {
+  display: block;
+  width: 56px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #ece7de;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  /* hides the alt text visually if a cover cannot be loaded;
+     screen readers still read it */
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
+}
+
+/* --- Messages ------------------------------------------------------------ */
+
+.flash,
+.success {
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.5rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid #c9dbd5;
+  color: var(--accent-hover);
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  margin: 0.5rem 0;
+}
+
+/* --- Add forms (author / book) ------------------------------------------- */
+
+.form-title {
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field .hint {
+  font-weight: 400;
+}
+
+.form-actions {
+  margin-top: 1.5rem;
+}
+
+/* --- Small screens ------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .container {
+    padding-top: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .card {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.5rem;
+  }
+}
