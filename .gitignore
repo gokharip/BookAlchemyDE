@@ -6,6 +6,3 @@ __pycache__/
 # IDE / OS
 .idea/
 .DS_Store
-
-# Lokale Datenbank
-data/*.sqlite
