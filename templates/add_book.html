@@ -29,6 +29,10 @@
     {% if book %}
       <p>Book: <b>{{ book }}</b> added successfully!</p>
     {% endif %}
+    <nav>
+      <br><br>
+      <a href="{{ url_for('index') }}">← Back to Home</a>
+    </nav>
 
   </body>
 </html>
